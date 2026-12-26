@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keep every launcher icon density: resource shrinking otherwise strips the
+     mipmap PNGs when an anydpi-v26 adaptive icon is present, leaving no fallback
+     icon for launchers and system surfaces that use a bitmap. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@mipmap/ic_launcher*,@drawable/ic_launcher*" />
