@@ -4,6 +4,11 @@ plugins {
     id("com.android.application")
 }
 
+// Name the generated APKs "Record-release.apk" / "Record-debug.apk".
+base {
+    archivesName.set("Record")
+}
+
 // Release signing is read from keystore.properties (or the environment), so
 // the credentials are not hardcoded in the build script.
 val keystorePropertiesFile = rootProject.file("keystore.properties")
@@ -24,8 +29,8 @@ android {
         applicationId = "com.alex.cam"
         minSdk = 31
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
     }
 
     signingConfigs {

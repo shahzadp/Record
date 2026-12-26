@@ -4,7 +4,7 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="scrim">#99000000</color>
-    <color name="ic_launcher_background">#ffffff</color>
+    <color name="ic_launcher_background">#1A1C1A</color>
 
     <!--
         Material 3 baseline (dark) system colours. These are only the fallback:

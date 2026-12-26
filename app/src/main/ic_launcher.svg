@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1A1C1A"/>
+      <stop offset="0.55" stop-color="#050505"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+    <linearGradient id="well" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000"/>
+      <stop offset="1" stop-color="#232623"/>
+    </linearGradient>
+    <linearGradient id="satin" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#E4F9E4"/>
+      <stop offset="0.3" stop-color="#B3E8B3"/>
+      <stop offset="0.52" stop-color="#C6F0C6"/>
+      <stop offset="0.72" stop-color="#A3DCA3"/>
+      <stop offset="1" stop-color="#6FAE75"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.8"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="1" stop-color="#2F5C36" stop-opacity="0.6"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0.55" stop-color="#B3E8B3" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#B3E8B3" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.75"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="115" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="220" fill="url(#glow)"/>
+  <!-- recessed bezel -->
+  <circle cx="256" cy="256" r="154" fill="url(#well)"/>
+  <!-- domed satin button -->
+  <circle cx="256" cy="256" r="128" fill="url(#satin)" filter="url(#shadow)"/>
+  <circle cx="256" cy="256" r="126" fill="none" stroke="url(#rim)" stroke-width="3"/>
+</svg>

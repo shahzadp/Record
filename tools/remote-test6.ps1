@@ -1,4 +1,16 @@
-$base = "http://192.168.0.103:8080"
+param(
+    # Address of the phone running the recorder.
+    #   .\remote-test.ps1 -PhoneHost <phone-ip>
+    # or set the RECORDER_HOST environment variable.
+    [string]$PhoneHost = $env:RECORDER_HOST
+)
+
+if (-not $PhoneHost) {
+    Write-Error "No phone address given. Use -PhoneHost <ip> or set RECORDER_HOST."
+    exit 1
+}
+
+$base = "http://$PhoneHost:8080"
 
 function Status {
     try { (Invoke-WebRequest -Uri "$base/status" -UseBasicParsing -TimeoutSec 8).Content }

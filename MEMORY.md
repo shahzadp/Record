@@ -1,7 +1,7 @@
-# MEMORY.md — Recorder by Alex
+# MEMORY.md — Record
 
 Working notes for the Android recorder app with the live dashboard.
-Project: `D:\GitHub-Projects\Recorder-by-Alex` · Package: `com.alex.cam` · Target: itel S25 (Android 15)
+Project: `D:\GitHub-Projects\Record` · Package: `com.alex.cam` · Target: the test phone (Android 15)
 
 ---
 
@@ -24,7 +24,7 @@ on stock AOSP, so a normal app can never capture the far end of a call.
 ```powershell
 $env:GRADLE_USER_HOME = "D:\Dev\BuildTools\gradle"
 $env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-21.0.12.101-hotspot"
-cd D:\GitHub-Projects\Recorder-by-Alex
+cd D:\GitHub-Projects\Record
 .\gradlew.bat assembleRelease assembleDebug testDebugUnitTest --no-daemon --console=plain
 ```
 
@@ -33,7 +33,7 @@ cd D:\GitHub-Projects\Recorder-by-Alex
 - Dependencies: CameraX 1.6.2, media3 1.9.0 (common/muxer), Material 3, junit
 - **33 unit tests in 7 suites** — always run them, they catch the box-level mistakes
 - Release: R8 + resource shrinking, ~3.0 MB signed APK
-- Git: `https://github.com/shahzadp/Recorder-by-Alex` (private) — this file and the
+- Git: `https://github.com/shahzadp/Record` (private) — this file and the
   README are the project notes, the repository is the source of truth
 
 ### Signing
@@ -56,10 +56,10 @@ can never be updated over an installed release.
 ### Deploying to the phone
 
 ```powershell
-kdeconnect-cli -n "itel S25" --share "D:\GitHub-Projects\Recorder-by-Alex\Recorder-by-Alex-build0620.apk"
+kdeconnect-cli -n "<device-name>" --share "D:\GitHub-Projects\Record\Record-build0620.apk"
 ```
 
-- itel S25 = `192.168.0.103` · Galaxy A16 = `192.168.0.108` (**never** push to the Galaxy)
+- the test phone = `<phone-ip>` · secondary device = `<secondary-ip>` (**never** push to the secondary device)
 - Always give the APK a **new name** (`build0620`, …) — several identical transfers
   were installed by mistake and cost hours.
 
@@ -67,7 +67,7 @@ kdeconnect-cli -n "itel S25" --share "D:\GitHub-Projects\Recorder-by-Alex\Record
 
 ## 3. Device facts (learned the hard way)
 
-- **The itel ROM kills background apps.** KDE Connect vanished from the network
+- **The phone's ROM kills background apps.** KDE Connect vanished from the network
   mid-session, and the recorder app was frozen (8-second HTTP responses, then
   nothing). This is why the app has **Settings → "Keep the phone awake"**
   (`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`); the user must grant it **once per
@@ -90,7 +90,7 @@ kdeconnect-cli -n "itel S25" --share "D:\GitHub-Projects\Recorder-by-Alex\Record
 - `Surface.setFrameTimestamp` is a **hidden API** — with a surface input the
   frame times come from the system clock and cannot be overridden. The public
   way is `EGLExt.eglPresentationTimeANDROID()` on an EGL surface.
-- The logcat on the itel is flooded by system DNS spam; capture it live to a
+- The logcat on the phone is flooded by system DNS spam; capture it live to a
   file rather than with `logcat -d`.
 
 ---
@@ -293,7 +293,7 @@ its own battery exemption, so uninstall it before testing this build.
 ## 7. To-do
 
 1. **Watch the live feed during a long recording** — the camera is bound with
-   two streams now, and the itel has to serve both.
+   two streams now, and the phone has to serve both.
 2. The **app's own recorder** (`LiveRecorder` → `RecordingService`) is still not
    wired in: the recording is still CameraX's own, at 720p, while the feed is
    480p. One encoder for both would make the feed and the file the same
@@ -310,21 +310,24 @@ its own battery exemption, so uninstall it before testing this build.
 
 ## 8. Working with the phone from the host
 
-The phone serves its own API on `http://192.168.0.103:8080` — reachable from
+The phone serves its own API on `http://<phone-ip>:8080` — reachable from
 the development machine, which makes the whole loop testable without touching
 the phone:
 
 ```powershell
 # the state of the recorder and of the feed
-Invoke-WebRequest "http://192.168.0.103:8080/status" -UseBasicParsing
+Invoke-WebRequest "http://<phone-ip>:8080/status" -UseBasicParsing
 
 # start / stop a recording from the outside
-Invoke-WebRequest "http://192.168.0.103:8080/record/video/start" -Method POST
-Invoke-WebRequest "http://192.168.0.103:8080/record/stop"      -Method POST
+Invoke-WebRequest "http://<phone-ip>:8080/record/video/start" -Method POST
+Invoke-WebRequest "http://<phone-ip>:8080/record/stop"      -Method POST
 ```
 
 `tools/remote-test*.ps1` drive exactly that and print the result; they wait for
-a given `build` id in the status before they start.
+a given `build` id in the status before they start. They take the phone's
+address as an argument — `.\tools\remote-test.ps1 -PhoneHost <phone-ip>` — or
+read it from the `RECORDER_HOST` environment variable, so no address is baked
+into the repository.
 
 The browser tool can load the same dashboard and decode a frame into a canvas to
 measure whether the picture is real — the fastest way to tell a broken stream

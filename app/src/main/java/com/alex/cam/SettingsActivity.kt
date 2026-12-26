@@ -67,7 +67,7 @@ class SettingsActivity : AppCompatActivity() {
         tvKeepAliveHint = findViewById(R.id.tvKeepAliveHint)
 
         findViewById<TextView>(R.id.tvVersion).text =
-            "Recorder by Alex ${packageManager.getPackageInfo(packageName, 0).versionName}"
+            "Record ${packageManager.getPackageInfo(packageName, 0).versionName}"
 
         btnStreaming.setOnClickListener {
             val s = service

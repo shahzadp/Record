@@ -1,10 +1,10 @@
-# Recorder by Alex
+# Record
 
 A recorder app for Android: camera video recording, audio-only recording, and
 automatic call recording.
 
 * Package: `com.alex.cam`
-* Release label: **Recorder by Alex** · Debug label: *Recorder by Alex (debug)*
+* Release label: **Record** · Debug label: *Record (debug)*
 
 ## Build
 
@@ -21,8 +21,11 @@ Outputs:
 
 | Variant | Label | Size | Path |
 |---|---|---|---|
-| release | Recorder by Alex | ~2.9 MB | `app/build/outputs/apk/release/app-release.apk` |
-| debug | Recorder by Alex (debug) | ~22 MB | `app/build/outputs/apk/debug/app-debug.apk` |
+| release | Record | ~2.9 MB | `app/build/outputs/apk/release/Record-release.apk` |
+| debug | Record (debug) | ~22 MB | `app/build/outputs/apk/debug/Record-debug.apk` |
+
+The app icon source is `app/src/main/ic_launcher.svg` (adaptive vector drawables
+and mipmap PNGs are generated from it).
 
 ## Signing
 
@@ -85,7 +88,7 @@ app/src/main/java/com/alex/cam/
 
 **Settings → ⚙️ → `Live stream: OFF/ON`** starts a small HTTP server on the phone
 (port 8080, falling back to 8080-8090) and shows the address to open, e.g.
-`http://192.168.0.103:8080/`.
+`http://<phone-ip>:8080/`.
 
 The dashboard it serves (`app/src/main/res/raw/dashboard.html`, written from
 scratch) offers exactly two things:

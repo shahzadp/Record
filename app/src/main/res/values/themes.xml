@@ -6,7 +6,7 @@
         choice. The colour roles themselves come from the M3 system palette
         (and from the user's wallpaper on Android 12+ via dynamic colours).
     -->
-    <style name="Theme.RecorderByAlex" parent="Theme.Material3.Dark.NoActionBar">
+    <style name="Theme.Record" parent="Theme.Material3.Dark.NoActionBar">
         <item name="android:statusBarColor">?attr/colorSurface</item>
         <item name="android:navigationBarColor">?attr/colorSurface</item>
         <item name="android:windowBackground">@color/black</item>
