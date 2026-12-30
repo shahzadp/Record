@@ -27,7 +27,7 @@ android {
 
     defaultConfig {
         applicationId = "com.alex.cam"
-        minSdk = 31
+        minSdk = 30
         targetSdk = 36
         versionCode = 3
         versionName = "1.0.2"

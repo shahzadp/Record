@@ -28,7 +28,7 @@ cd D:\GitHub-Projects\Record
 .\gradlew.bat assembleRelease assembleDebug testDebugUnitTest --no-daemon --console=plain
 ```
 
-- Gradle 9.1.0 wrapper · AGP 9.0.1 · JDK 21 · compileSdk/targetSdk 36 · minSdk 31
+- Gradle 9.1.0 wrapper · AGP 9.0.1 · JDK 21 · compileSdk/targetSdk 36 · minSdk 30
 - Kotlin 2.3.20 (AGP 9's built-in Kotlin — **no** `org.jetbrains.kotlin.android` plugin)
 - Dependencies: CameraX 1.6.2, media3 1.9.0 (common/muxer), Material 3, junit
 - **33 unit tests in 7 suites** — always run them, they catch the box-level mistakes
